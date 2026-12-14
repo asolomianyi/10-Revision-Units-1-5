@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Revision · Units 1–5 · Grade 10</title>
+<style>
+  :root{--ink:#16213b;--muted:#5d6678;--bg:#f3f5fa;--line:#dfe4ee;--ok:#0f9d58;--bad:#d93025;--c:#1f5eff;--cl:#e9efff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+  .deck{position:fixed;inset:0 0 64px 0}
+  .slide{position:absolute;inset:0;padding:28px 40px;overflow-y:auto;display:none}
+  .slide.on{display:block;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .inner{max-width:1180px;margin:0 auto}
+  .tag{display:inline-block;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:var(--cl);padding:5px 12px;border-radius:20px}
+  h1{font-size:44px;margin:12px 0 6px;line-height:1.1}
+  h2{font-size:34px;margin:10px 0 18px;line-height:1.15}
+  .sub{color:var(--muted);font-size:20px;margin:0 0 20px}
+  /* vocab */
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+  .vbox{background:#fff;border-radius:14px;padding:16px 18px;border-top:5px solid var(--c);box-shadow:0 2px 8px rgba(22,33,59,.05)}
+  .vbox h3{margin:0 0 10px;font-size:19px;color:var(--c)}
+  .w{display:flex;gap:8px;padding:4px 0;font-size:17px;border-bottom:1px dashed var(--line)}
+  .w:last-child{border-bottom:none}
+  .w b{white-space:nowrap}
+  .w span{color:var(--muted)}
+  /* grammar */
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+  .rule{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(22,33,59,.05);border-left:6px solid var(--c)}
+  .rule h3{margin:0 0 6px;font-size:21px}
+  .formula{display:inline-block;background:var(--cl);color:var(--c);font-weight:700;font-family:Consolas,Menlo,monospace;font-size:17px;padding:6px 10px;border-radius:8px;margin:4px 0 8px}
+  .ua{color:var(--muted);font-size:16px;margin:2px 0 8px}
+  .ex{font-size:17px;margin:4px 0}
+  .ex i{color:var(--c);font-style:normal;font-weight:700}
+  .no{color:var(--bad);font-size:16px;margin:4px 0}
+  /* scale */
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+  .lvl{border-radius:12px;padding:12px;color:#fff;font-size:16px}
+  .lvl b{display:block;font-size:24px}
+  /* quiz */
+  .qlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:14px}
+  .qq{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 8px rgba(22,33,59,.05)}
+  .qq .t{font-size:19px;margin-bottom:10px}
+  .qq .t .n{color:var(--c);font-weight:800;margin-right:6px}
+  .ops{display:flex;flex-wrap:wrap;gap:8px}
+  .op{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:17px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .op:hover{border-color:var(--c)}
+  .op.right{background:#e6f6ee;border-color:var(--ok);color:#0b6b3c;font-weight:700}
+  .op.wrong{background:#fdecea;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .why{display:none;margin-top:8px;font-size:15px;color:var(--muted)}
+  .qq.done .why{display:block}
+  .tools{margin-top:16px;display:flex;gap:10px}
+  .small-btn{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:10px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  /* title & menu */
+  .hero{background:linear-gradient(120deg,#0b1f4d,#1f5eff 55%,#00a389);color:#fff;border-radius:22px;padding:40px 44px;margin-bottom:22px}
+  .hero h1{font-size:52px;margin:8px 0}
+  .hero p{font-size:21px;opacity:.9;margin:0}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .unit{background:#fff;border-radius:16px;padding:18px;cursor:pointer;border-top:6px solid;box-shadow:0 2px 8px rgba(22,33,59,.05);transition:transform .15s}
+  .unit:hover{transform:translateY(-3px)}
+  .unit .k{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .unit .n{font-size:21px;font-weight:700;margin:4px 0}
+  .unit .g{font-size:15px;color:var(--muted)}
+  .check{background:#fff;border-radius:14px;padding:20px 26px;font-size:20px;line-height:1.7}
+  /* bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px}
+  .nb{border:none;background:var(--c);color:#fff;border-radius:10px;padding:10px 20px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+  .nb.ghost{background:#fff;color:var(--c);border:2px solid var(--c)}
+  .nb:disabled{opacity:.35;cursor:default}
+  .prog{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .prog div{height:100%;background:var(--c);transition:width .25s}
+  .pos{font-size:15px;color:var(--muted);min-width:110px;text-align:center}
+  .home{border:none;background:none;font-size:22px;cursor:pointer}
+  @media (max-width:700px){
+    .slide{padding:18px 16px}
+    h1,.hero h1{font-size:32px} h2{font-size:26px}
+    .qlist{grid-template-columns:1fr}
+    .scale{grid-template-columns:1fr 1fr}
+    .vgrid,.ggrid{grid-template-columns:1fr}
+    .w{flex-wrap:wrap}
+    .pos{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="bar">
+  <button class="home" id="home" title="До змісту">🏠</button>
+  <button class="nb ghost" id="prev">← Back</button>
+  <div class="prog"><div id="pg"></div></div>
+  <div class="pos" id="pos"></div>
+  <button class="nb" id="next">Next →</button>
+</div>
+
+<script>
+/* ============ CONTENT ============ */
+const UNITS = [
+ {n:1, name:"My Family and Friends", color:"#7c3aed", light:"#f1eafe",
+  gshort:"used to / would / be used to · Future Continuous",
+  vocab:[
+   ["Character traits",[["gullible","довірливий, вірить усьому"],["reliable","надійний"],["bossy","любить командувати"],["moody","з перепадами настрою"],["sensible","розсудливий"],["sensitive","чутливий, вразливий"],["selfish","егоїстичний"],["self-righteous","вважає себе завжди правим"]]],
+   ["Family",[["sibling","брат або сестра"],["spouse","чоловік / дружина"],["in-laws","родичі чоловіка / дружини"],["offspring","діти, нащадки"],["half-brother","брат по одному з батьків"],["stepdaughter","падчерка"],["foster parents","прийомні батьки"],["godfather","хрещений батько"]]],
+   ["Life stages",[["infant / toddler","немовля / малюк (1–3 роки)"],["adolescent","підліток"],["middle-aged","середнього віку"],["senior citizen","людина похилого віку, пенсіонер"]]],
+   ["Anger: get angry ↔ calm down",[["lose your temper","втратити самовладання"],["fly off the handle","розлютитися"],["see red / blow your top","аж закипіти від злості"],["keep your cool","зберігати спокій"],["pour oil on troubled waters","залагодити конфлікт"]]]
+  ],
+  grammar:[
+   {h:"used to + V", f:"used to + infinitive", ua:"Звички та стани в минулому (зараз уже не так).",
+    ex:["I <i>used to have</i> long hair. (state)","We <i>used to go</i> to the sea every summer.","<i>Did</i> you <i>use to</i> play football?"]},
+   {h:"would + V", f:"would + infinitive", ua:"Лише повторювані ДІЇ в минулому (спогади). Не для станів!",
+    ex:["My granny <i>would read</i> me bedtime stories."], no:"✘ I would have long hair. → ✔ I used to have long hair."},
+   {h:"be / get used to + V-ing", f:"be used to + V-ing", ua:"be used to — звик; get used to — звикаю.",
+    ex:["I <i>am used to getting</i> up early.","I'm <i>getting used to wearing</i> a uniform."]},
+   {h:"Future Continuous", f:"will be + V-ing", ua:"Дія буде в процесі в певний момент майбутнього.",
+    ex:["This time next week I <i>will be sitting</i> on a beach.","Don't ring at 9 — she <i>will be putting</i> the kids to bed."]}
+  ],
+  quiz:[
+   {q:"It's easy to trick Mel — she believes everything. She's so ___.", o:["gullible","reliable","bossy"], a:0, why:"gullible = довірливий"},
+   {q:"My ___ and I have been married for ten years.", o:["sibling","spouse","offspring"], a:1, why:"spouse = чоловік / дружина"},
+   {q:"When I was little, I ___ a cat named Tom.", o:["would have","used to have","am used to having"], a:1, why:"Це стан у минулому → тільки used to"},
+   {q:"I'm from the north, so I'm used to ___ in the cold.", o:["live","living","lived"], a:1, why:"be used to + V-ing"},
+   {q:"Don't fly off the ___! Just calm down.", o:["handle","temper","cool"], a:0, why:"fly off the handle = розлютитися"},
+   {q:"Come at 7 — I ___ for you at the station.", o:["will wait be","will be waiting","am wait"], a:1, why:"Future Continuous: will be + V-ing"}
+  ]},
+ {n:2, name:"Sports", color:"#e11d48", light:"#fde8ee",
+  gshort:"Conditionals I & II · Gerund / Infinitive",
+  vocab:[
+   ["Venues",[["pitch","поле (футбол, крикет)"],["court","корт, майданчик (теніс, баскетбол)"],["rink","ковзанка (хокей, ковзани)"],["track","бігова доріжка"],["ring","ринг (бокс)"],["slope","схил (лижі)"]]],
+   ["Running & competition",[["lap","одне коло"],["stride","крок бігуна"],["stamina","витривалість"],["relay","естафета"],["opponent","суперник"],["spectator","глядач"]]],
+   ["Football",[["dribbling","ведення м'яча"],["heading","удар головою"],["free kick / corner kick","штрафний / кутовий"],["referee","суддя"],["draw","нічия"]]],
+   ["Body parts & idioms",[["wrist / ankle","зап'ясток / щиколотка"],["heel / thigh","п'ятка / стегно"],["calf / shin","литка / гомілка"],["jump the gun","поспішити, зробити зарано"],["jump through hoops","з шкіри геть лізти, дуже старатися"]]]
+  ],
+  grammar:[
+   {h:"First Conditional", f:"If + Present Simple, will + V", ua:"Реальна ситуація в майбутньому.",
+    ex:["If it <i>rains</i>, we <i>will train</i> in the gym.","If you <i>ask</i> me, I <i>will help</i> you."], no:"✘ If it will rain… → ✔ If it rains…"},
+   {h:"Second Conditional", f:"If + Past Simple, would + V", ua:"Уявна ситуація зараз або в майбутньому.",
+    ex:["If I <i>won</i> the race, I <i>would go</i> to Sydney.","If I <i>were</i> you, I <i>wouldn't train</i> with this coach."]},
+   {h:"Gerund (V-ing)", f:"enjoy / avoid / mind / suggest + V-ing", ua:"Також: finish, deny, can't help, look forward to і після прийменників (good at, interested in, insist on).",
+    ex:["She <i>suggested meeting</i> at eight.","I'm <i>interested in taking</i> part."]},
+   {h:"Infinitive (to + V)", f:"decide / hope / manage / refuse + to V", ua:"Також: agree, promise, want; ready to; ask / tell / invite sb to V.",
+    ex:["We <i>managed to win</i>.","He <i>invited</i> his friends <i>to come</i>."], no:"Але без to: let / make sb + V, would rather + V"}
+  ],
+  quiz:[
+   {q:"Ice hockey is played on a ___.", o:["court","rink","pitch"], a:1, why:"rink = ковзанка"},
+   {q:"The runner fell on the last ___ of the race.", o:["lap","stamina","spectator"], a:0, why:"lap = одне коло"},
+   {q:"If it ___ tomorrow, we will cancel the match.", o:["will rain","rains","rained"], a:1, why:"First Conditional: If + Present Simple"},
+   {q:"If I ___ you, I wouldn't train with this coach.", o:["am","will be","were"], a:2, why:"Second Conditional: If I were you"},
+   {q:"Mike suggested ___ a gym.", o:["to join","joining","join"], a:1, why:"suggest + V-ing"},
+   {q:"Luckily, we managed ___ the game.", o:["to win","winning","win"], a:0, why:"manage + to V"}
+  ]},
+ {n:3, name:"Food and Drinks", color:"#ea580c", light:"#fff0e5",
+  gshort:"Third Conditional · want / feel like · Articles",
+  vocab:[
+   ["Tastes",[["sour","кислий (lemons)"],["bitter","гіркий (coffee)"],["spicy","гострий (peppers)"],["salty / sweet","солоний / солодкий"],["fatty / oily","жирний"],["starchy","крохмалистий (potatoes, rice)"]]],
+   ["Nutrients",[["protein","білок"],["carbohydrates","вуглеводи"],["fibre","клітковина"],["vitamins / minerals","вітаміни / мінерали"],["rich in / high in","багатий на"],["low in","з низьким вмістом"]]],
+   ["At a restaurant",[["appetizer","закуска"],["cutlery","столові прибори"],["beverage","напій"],["recipe","рецепт"],["dressing","заправка для салату"],["complaint","скарга"]]],
+   ["Cooking methods",[["roast / bake","запікати"],["grill / fry","на грилі / смажити"],["boil / steam","варити / на парі"],["stew","тушкувати"],["scramble (eggs)","яєчня-бовтанка"]]]
+  ],
+  grammar:[
+   {h:"Third Conditional", f:"If + had V3, would have V3", ua:"Уявне минуле: цього НЕ сталося (жаль, «якби тоді…»).",
+    ex:["If I <i>had trained</i> harder, I <i>would have won</i>. (but I didn't)","If they <i>had known</i>, they <i>would have come</i>."]},
+   {h:"Conditionals: summary", f:"I real · II unreal now · III unreal past", ua:"",
+    ex:["I: If I <i>have</i> time, I <i>will call</i>.","II: If I <i>had</i> time, I <i>would call</i>.","III: If I <i>had had</i> time, I <i>would have called</i>."]},
+   {h:"want / feel like", f:"want + to V · feel like + V-ing", ua:"feel like = мати бажання, хотітися.",
+    ex:["Do you <i>want to go</i> out?","I don't <i>feel like cooking</i> tonight."]},
+   {h:"Articles", f:"a / an · the · — (zero)", ua:"a/an — один з багатьох, згадуємо вперше; the — відомий або єдиний; без артикля — загалом про множину чи незлічуване.",
+    ex:["There was <i>a</i> knock on <i>the</i> door.","<i>The</i> Earth goes round <i>the</i> Sun.","<i>—</i> Meter readers usually wear caps."]}
+  ],
+  quiz:[
+   {q:"Lemons taste ___.", o:["bitter","sweet","sour"], a:2, why:"sour = кислий"},
+   {q:"Fish is rich ___ protein.", o:["in","of","with"], a:0, why:"rich in"},
+   {q:"Knives, forks and spoons are called ___.", o:["beverage","cutlery","appetizer"], a:1, why:"cutlery = столові прибори"},
+   {q:"If I had known about the party, I ___.", o:["would come","will come","would have come"], a:2, why:"Third Conditional: would have V3"},
+   {q:"I don't feel like ___ tonight.", o:["cooking","to cook","cook"], a:0, why:"feel like + V-ing"},
+   {q:"___ Moon goes round ___ Earth.", o:["A … the","The … the","— … —"], a:1, why:"Єдині у світі → the"}
+  ]},
+ {n:4, name:"Nature and Environment", color:"#059669", light:"#e3f7ef",
+  gshort:"Indirect + direct object · will / be going to · so…that",
+  vocab:[
+   ["Weather idioms",[["a breeze","дуже легко"],["right as rain","цілком здоровий"],["raining cats and dogs","ллє як з відра"],["come rain or shine","за будь-яких умов"],["every cloud has a silver lining","нема лиха без добра"],["chase rainbows","гнатися за нездійсненним"]]],
+   ["Natural disasters",[["earthquake / tremors","землетрус / поштовхи"],["eruption","виверження"],["avalanche","лавина"],["evacuation","евакуація"],["casualties","жертви, постраждалі"],["gale / blizzard","штормовий вітер / хуртовина"]]],
+   ["Environment",[["recycling","переробка відходів"],["ozone layer","озоновий шар"],["greenhouse effect","парниковий ефект"],["alternative energy","альтернативна енергія"],["habitats","середовища існування"],["fossil fuels / acid rain","викопне паливо / кислотний дощ"]]],
+   ["Animal world",[["nocturnal","нічний (активний вночі)"],["hibernating","що впадає в сплячку"],["carnivorous","м'ясоїдний"],["marsupial","сумчастий"],["rodent","гризун"],["predator / prey","хижак / здобич"]]]
+  ],
+  grammar:[
+   {h:"Indirect + direct object", f:"give sb sth = give sth to sb", ua:"Кому? (IO) іде перед Що? (DO). Якщо міняємо порядок — додаємо to (або for: buy, make, find).",
+    ex:["Jane gave <i>the teacher</i> her report.","Jane gave her report <i>to the teacher</i>.","Susan bought <i>her rabbit</i> some food = some food <i>for her rabbit</i>."]},
+   {h:"be going to", f:"am / is / are going to + V", ua:"Прогноз на основі того, що бачимо; заздалегідь заплановані наміри.",
+    ex:["Look at the clouds! It<i>'s going to rain</i>.","I<i>'m going to redecorate</i> my room. (I've bought paint)"]},
+   {h:"will", f:"will + V", ua:"Здогадка (I think…), рішення в момент мовлення, пропозиція, обіцянка, погроза, прохання.",
+    ex:["I think he <i>won't come</i>.","I'm hungry. I<i>'ll cook</i> something.","I<i>'ll help</i> you with the washing-up."]},
+   {h:"Result & purpose", f:"so…that · such…that · so that", ua:"so + прикметник; such + (a) прикметник + іменник — наслідок. so that — мета (щоб).",
+    ex:["The ground is <i>so dry that</i> the plants are dying.","They work <i>such long hours that</i> they rarely sleep.","He drove fast <i>so that</i> he could be on time."]}
+  ],
+  quiz:[
+   {q:"The exam was a ___ — very easy!", o:["monsoon","breeze","rainbow"], a:1, why:"a breeze = дуже легко"},
+   {q:"Owls are ___ animals — they are active at night.", o:["nocturnal","hibernating","marsupial"], a:0, why:"nocturnal = нічні"},
+   {q:"Coal, oil and gas are ___ fuels.", o:["renewable","acid","fossil"], a:2, why:"fossil fuels = викопне паливо"},
+   {q:"Look at those black clouds! It ___ rain.", o:["will","is going to","is"], a:1, why:"Прогноз на основі того, що бачимо → be going to"},
+   {q:"— The phone is ringing. — I ___ answer it!", o:["'ll","am going to","answer"], a:0, why:"Рішення в момент мовлення → will"},
+   {q:"Pass ___, please.", o:["to me the salt","me the salt","the salt me"], a:1, why:"IO + DO: me the salt (або the salt to me)"},
+   {q:"It was ___ cold day that we stayed at home.", o:["so","such a","so that"], a:1, why:"such + a + прикметник + іменник + that"}
+  ]},
+ {n:5, name:"Science and Technology", color:"#1f5eff", light:"#e9efff",
+  gshort:"How sure? · Future Continuous · Future Perfect",
+  vocab:[
+   ["Tech words",[["upload / download","завантажити в / з мережі"],["update / upgrade","оновлення / покращена версія"],["e-commerce","інтернет-торгівля"],["teleworking","дистанційна робота"],["cybercrime","кіберзлочинність"],["spyware / hardware","шпигунська програма / «залізо»"],["broadband","широкосмуговий інтернет"],["downtime","час простою"]]],
+   ["Collocations",[["access","an account, a network"],["download","a file, a demo version"],["go","online, offline"],["mobile","phone, broadband"],["silicon","chip, valley"]]],
+   ["Discoveries",[["Fleming","antibiotics"],["Roentgen","X-rays"],["Goodyear","vulcanised rubber"],["Benedictus","safety glass"],["Endo","inkjet printer"],["Descartes","co-ordinate geometry"]]],
+   ["Power plants & reading words",[["nuclear","uranium"],["run-of-river / pump-storage","річкова / гідроакумулювальна"],["coal / gas-fired","вугільна / газова"],["ephemeral","швидкоплинний"],["inconceivable","немислимий"],["crave / arise","дуже хотіти / виникати"],["follow suit","наслідувати приклад"]]]
+  ],
+  grammar:[
+   {h:"Future Continuous", f:"will be + V-ing", ua:"Дія буде в ПРОЦЕСІ в певний момент майбутнього.",
+    ex:["This time tomorrow I <i>will be flying</i> to London.","In a few years we<i>'ll all be using</i> renewable energy."]},
+   {h:"Future Perfect", f:"will have + V3", ua:"Дія буде ЗАВЕРШЕНА ДО певного моменту. Підказки: by 2050, by the time, by the end of…",
+    ex:["<i>By 2050</i>, scientists <i>will have found</i> a cure.","<i>By the time</i> you arrive, we <i>will have finished</i>."]}
+  ],
+  scale:true,
+  quiz:[
+   {q:"Buying and selling things online is called ___.", o:["e-mail","e-commerce","e-book"], a:1, why:"e-commerce = інтернет-торгівля"},
+   {q:"I can't ___ my account — I forgot my password.", o:["access","go","upload"], a:0, why:"access an account"},
+   {q:"(100%) Prices ___ go up next year.", o:["might","are bound to","are unlikely to"], a:1, why:"100% = is/are bound to, sure to, certain to"},
+   {q:"(25%) Paper books ___ disappear.", o:["won't probably","probably won't","are sure to"], a:1, why:"Порядок: probably won't (але will probably)"},
+   {q:"This time tomorrow I ___ the test.", o:["will be writing","will have written","write"], a:0, why:"Процес у момент → Future Continuous"},
+   {q:"By 2050, scientists ___ a cure for many diseases.", o:["will be finding","will have found","found"], a:1, why:"by 2050 → Future Perfect"},
+   {q:"Alexander Fleming discovered ___.", o:["X-rays","safety glass","antibiotics"], a:2, why:"Fleming → antibiotics (penicillin)"}
+  ]}
+];
+
+/* ============ BUILD SLIDES ============ */
+const deck = document.getElementById("deck");
+const slides = [];   // {html, color, light}
+const unitStart = {};
+
+slides.push({color:"#1f5eff", light:"#e9efff", html:`
+  <div class="hero">
+    <div style="font-size:15px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">English · Grade 10 · Before the test</div>
+    <h1>Big Revision: Units 1–5</h1>
+    <p>Key words, grammar and a quick check for every unit. Click a unit or press → to start.</p>
+  </div>
+  <div class="units">
+   ${UNITS.map(u=>`<div class="unit" data-go="${u.n}" style="border-color:${u.color}">
+      <div class="k" style="color:${u.color}">Unit ${u.n}</div>
+      <div class="n">${u.name}</div>
+      <div class="g">${u.gshort}</div></div>`).join("")}
+  </div>`});
+
+const SCALE = [
+  [100,"#0f9d58","will definitely<br>is bound / sure / certain to"],
+  [75,"#34a853","will probably<br>is likely to<br>there's a good chance"],
+  [50,"#f59e0b","may / might / could<br>will possibly"],
+  [25,"#f97316","probably won't<br>is unlikely to"],
+  [0,"#d93025","definitely won't<br>there's no chance"]
+];
+
+UNITS.forEach(u=>{
+  unitStart[u.n] = slides.length;
+  const tag = `<span class="tag">Unit ${u.n} · ${u.name}</span>`;
+  // vocabulary
+  slides.push({color:u.color, light:u.light, html:`${tag}<h2>Vocabulary</h2>
+    <div class="vgrid">${u.vocab.map(g=>`<div class="vbox"><h3>${g[0]}</h3>
+      ${g[1].map(w=>`<div class="w"><b>${w[0]}</b><span>— ${w[1]}</span></div>`).join("")}</div>`).join("")}</div>`});
+  // grammar
+  let gh = `${tag}<h2>Grammar</h2>`;
+  if(u.scale){
+    gh += `<div class="rule" style="margin-bottom:16px"><h3>How sure are we about the future?</h3>
+      <div class="ua">Чим більший відсоток — тим впевненіше. Увага на порядок слів: <b>will probably</b>, але <b>probably won't</b>.</div>
+      <div class="scale">${SCALE.map(s=>`<div class="lvl" style="background:${s[1]}"><b>${s[0]}%</b>${s[2]}</div>`).join("")}</div></div>`;
+  }
+  gh += `<div class="ggrid">${u.grammar.map(r=>`<div class="rule"><h3>${r.h}</h3>
+     <div class="formula">${r.f}</div>${r.ua?`<div class="ua">${r.ua}</div>`:""}
+     ${r.ex.map(e=>`<div class="ex">• ${e}</div>`).join("")}
+     ${r.no?`<div class="no">${r.no}</div>`:""}</div>`).join("")}</div>`;
+  slides.push({color:u.color, light:u.light, html:gh});
+  // quiz
+  slides.push({color:u.color, light:u.light, quiz:true, html:`${tag}<h2>Quick check ✔</h2>
+    <p class="sub">Click an answer. Green = correct, red = try to understand why.</p>
+    <div class="qlist">${u.quiz.map((q,i)=>`<div class="qq" data-a="${q.a}">
+      <div class="t"><span class="n">${i+1}.</span>${q.q}</div>
+      <div class="ops">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join("")}</div>
+      <div class="why">💡 ${q.why}</div></div>`).join("")}</div>
+    <div class="tools"><button class="small-btn show">Show all answers</button><button class="small-btn reset">Start again</button></div>`});
+});
+
+slides.push({color:"#00a389", light:"#e0f6f1", html:`<span class="tag">Ready?</span><h2>Before the test — check yourself</h2>
+  <div class="check">
+   ☐ I can describe people's character and family members (Unit 1)<br>
+   ☐ I know the difference: <b>used to</b> · <b>would</b> · <b>be used to + V-ing</b><br>
+   ☐ I can use <b>Conditionals I, II and III</b> and choose <b>gerund or infinitive</b><br>
+   ☐ I know sports venues, food tastes and nutrients, weather idioms and disasters<br>
+   ☐ I know when to use <b>will</b> and when <b>be going to</b><br>
+   ☐ I can say how sure I am: <b>bound to · likely to · might · unlikely to · definitely won't</b><br>
+   ☐ I can tell <b>Future Continuous</b> (will be doing) from <b>Future Perfect</b> (will have done)<br>
+   <div style="margin-top:14px;font-size:26px;font-weight:700;color:#00a389">Good luck! 🍀</div>
+  </div>`});
+
+deck.innerHTML = slides.map((s,i)=>`<section class="slide" style="--c:${s.color};--cl:${s.light}"><div class="inner">${s.html}</div></section>`).join("");
+const els = [...deck.querySelectorAll(".slide")];
+
+/* ============ QUIZ LOGIC ============ */
+deck.querySelectorAll(".qq").forEach(card=>{
+  const a = +card.dataset.a;
+  card.querySelectorAll(".op").forEach(b=>b.onclick=()=>{
+    if(card.classList.contains("done")) return;
+    const j = +b.dataset.j;
+    if(j===a){ b.classList.add("right"); card.classList.add("done"); }
+    else { b.classList.add("wrong"); }
+  });
+});
+deck.querySelectorAll(".show").forEach(btn=>btn.onclick=()=>{
+  btn.closest(".slide").querySelectorAll(".qq").forEach(card=>{
+    card.querySelectorAll(".op")[+card.dataset.a].classList.add("right"); card.classList.add("done");
+  });
+});
+deck.querySelectorAll(".reset").forEach(btn=>btn.onclick=()=>{
+  btn.closest(".slide").querySelectorAll(".qq").forEach(card=>{
+    card.classList.remove("done"); card.querySelectorAll(".op").forEach(o=>o.classList.remove("right","wrong"));
+  });
+});
+deck.querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>go(unitStart[c.dataset.go]));
+
+/* ============ NAVIGATION ============ */
+let cur = 0;
+const bar = document.querySelector(".bar");
+function go(i){
+  cur = Math.max(0, Math.min(slides.length-1, i));
+  els.forEach((e,k)=>e.classList.toggle("on", k===cur));
+  els[cur].scrollTop = 0;
+  bar.style.setProperty("--c", slides[cur].color);
+  document.getElementById("pg").style.width = ((cur+1)/slides.length*100)+"%";
+  document.getElementById("pos").textContent = `${cur+1} / ${slides.length}`;
+  document.getElementById("prev").disabled = cur===0;
+  document.getElementById("next").disabled = cur===slides.length-1;
+}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("home").onclick=()=>go(0);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key==="PageDown"){ go(cur+1); }
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){ go(cur-1); }
+  if(e.key==="Home"){ go(0); }
+});
+go(0);
+</script>
+</body>
+</html>
